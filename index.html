@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desmond Selase Agroh | Mathematical Biology</title>
+<meta name="description" content="Desmond Selase Agroh, MSc in Mathematical Sciences (Data Science), AIMS Cameroon. Mathematical biology, dynamical systems, stochastic and data-driven modeling.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314294b'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='white' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  @font-face { font-family: "STIX Two Text"; src: url(assets/fonts/stix-two-text.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+  @font-face { font-family: "STIX Two Text"; src: url(assets/fonts/stix-two-text-italic.woff2) format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url(assets/fonts/public-sans.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+  :root {
+    color-scheme: light;
+    --navy: #14294b;
+    --blue: #2f62a3;
+    --pale: #dfe9f6;
+    --text: #1b2230;
+    --muted: #465063;
+    --line: #d5dae2;
+    --serif: "STIX Two Text", Cambria, Georgia, serif;
+    --sans: "Public Sans", system-ui, sans-serif;
+    --ease: cubic-bezier(.2, .7, .1, 1);
+    --gutter: clamp(.625rem, 1.4vw, 1.25rem);
+    --edge: max(1.5rem, calc((100vw - 74rem) / 2));
+    --round: clamp(1.25rem, 2.6vw, 2.25rem);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { margin: 0; background: #fff; color: var(--text); font: 1.0625rem/1.65 var(--sans); overflow-x: clip; }
+  img, svg, canvas { display: block; max-width: 100%; }
+  a { color: var(--navy); text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: .25rem; }
+  h1, h2, h3 { margin: 0; color: var(--navy); font-family: var(--serif); font-weight: 600; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.08; letter-spacing: -.015em; }
+  p { margin: 0 0 1.1rem; }
+  p:last-child { margin-bottom: 0; }
+  sub { font-size: .7em; line-height: 0; }
+  .math { font-family: var(--serif); font-size: 1.08em; line-height: 1; }
+  .nowrap { white-space: nowrap; }
+  figure { margin: 0; }
+  figcaption { margin-top: .9rem; color: var(--muted); font-size: .9375rem; line-height: 1.55; max-width: 44rem; }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: .7rem var(--edge); background: rgba(255, 255, 255, .9); backdrop-filter: blur(12px);
+    font-size: .9375rem; font-weight: 600;
+  }
+  nav a { display: inline-block; padding: .35rem 0; text-decoration: none; white-space: nowrap; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  nav .brand { font: 600 1.1875rem/1.4 var(--serif); }
+  nav div { display: flex; gap: clamp(1rem, 2.6vw, 2.25rem); }
+  @media (max-width: 27rem) { nav .extra { display: none; } }
+
+  .button {
+    display: inline-block; padding: .85rem 1.5rem; border: 1px solid var(--navy); border-radius: 99px;
+    font: 600 1rem/1.3 var(--sans); color: var(--navy); text-decoration: none; cursor: pointer; background: transparent;
+    transition: background-color .25s, color .25s, transform .25s var(--ease);
+  }
+  .button.primary { color: #fff; background: var(--navy); }
+  .button:hover { background: var(--blue); border-color: var(--blue); color: #fff; transform: translateY(-2px); }
+  .button:active { transform: none; }
+  .textbutton {
+    padding: .5rem 0; border: 0; background: none; cursor: pointer;
+    font: 600 .9375rem/1.3 var(--sans); color: var(--blue); text-decoration: underline; text-underline-offset: .25em;
+  }
+
+  /* Panels and photos */
+  .panel { margin-inline: var(--gutter); border-radius: var(--round); padding: clamp(2rem, 5vw, 4.5rem) max(1.25rem, calc(var(--edge) - var(--gutter))); }
+  .photo { overflow: hidden; border-radius: var(--round); }
+  .photo img { width: 100%; height: auto; }
+
+  /* Header */
+  header { position: relative; display: grid; overflow: hidden; margin-inline: var(--gutter); border-radius: var(--round); background: var(--pale); isolation: isolate; }
+  #curves { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: none; }
+  .intro { padding: 2.25rem 1.25rem 1.5rem; }
+  h1 { font-size: clamp(3.4rem, 8.6vw, 7.5rem); line-height: .94; letter-spacing: -.03em; }
+  h1 span { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
+  h1 b { display: block; font-weight: inherit; }
+  .degrees { margin: 1.7rem 0 .7rem; color: var(--navy); font-weight: 600; line-height: 1.5; }
+  .degrees > span { display: block; }
+  .fields { color: var(--muted); }
+  .part { display: block; }
+  .bar { display: none; }
+  .degrees > span + span { margin-top: .35rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .portrait { overflow: hidden; background: #06070b; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; }
+
+  /* Sections */
+  section:not(.panel) { padding: clamp(4rem, 9vw, 7.5rem) var(--edge) 0; }
+  .split { display: grid; gap: 2.5rem; }
+  .split > * { min-width: 0; }
+  .about p { font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.5625rem); line-height: 1.5; }
+  .about h2 { margin-bottom: 1.25rem; }
+  .about .photo { order: 1; }
+
+  .kicker { margin-bottom: .75rem; font: 600 1.0625rem/1.4 var(--sans); color: var(--blue); letter-spacing: 0; }
+  .project { margin: 0 0 1.1rem; font-size: clamp(2rem, 5.2vw, 4rem); line-height: 1.04; letter-spacing: -.02em; max-width: 19em; }
+  .meta, .meta:last-child { color: var(--muted); margin-bottom: 2rem; }
+  .diagram { padding: clamp(1rem, 2.4vw, 2rem); background: var(--pale); border-radius: var(--round); }
+  .result { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .result img { width: 100%; height: auto; }
+
+  .model text { font-family: var(--serif); fill: var(--navy); }
+  .model .species { font: 600 19px var(--sans); fill: var(--muted); }
+  .model .rate { font-size: 22px; font-style: italic; fill: var(--muted); }
+  .model .node { fill: #fff; stroke: var(--navy); stroke-width: 2; }
+  .model .infectious { fill: var(--navy); }
+  .model .on { fill: #fff; }
+  .model .flow { fill: none; stroke: var(--navy); stroke-width: 2; }
+  .model .cross { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 6 6; }
+  .model .dot { fill: var(--blue); }
+
+  html:not(.js) .needs-js { display: none; }
+  .direction { margin-top: clamp(4rem, 9vw, 7.5rem); background: var(--navy); color: #fff; }
+  .direction h2 { color: #fff; margin-bottom: 1.25rem; }
+  .direction figcaption { color: #c3d3ea; }
+  .direction .textbutton, .direction output { color: #fff; }
+  .direction :focus-visible { outline-color: #fff; }
+  #plot { width: 100%; height: clamp(16rem, 34vw, 25rem); }
+  .plotfoot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.5rem; margin-top: .5rem; }
+  .plotfoot output { font-weight: 600; font-size: .9375rem; }
+
+  .pair { display: grid; gap: 3rem; align-content: center; }
+  .pair h2 { margin-bottom: 1rem; }
+  .skills { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .skills li { padding: .5rem 1.05rem; border: 1px solid #9fb4d1; border-radius: 99px; color: var(--navy); font-weight: 500; line-height: 1.4; }
+
+  .contact { margin-block: clamp(4rem, 9vw, 7.5rem) var(--gutter); background: var(--pale); }
+  .contact dl { margin: 0; }
+  .contact dl > div { padding: 1.1rem 0; border-top: 1px solid #b3c5de; }
+  .contact dl > div:last-child { border-bottom: 1px solid #b3c5de; }
+  .contact dt { color: var(--muted); font-size: .9375rem; }
+  .contact dd { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.25rem; }
+  .contact dd a { font: 500 clamp(1.2rem, 2.5vw, 1.75rem)/1.4 var(--serif); text-decoration: none; overflow-wrap: anywhere; }
+  .contact dd a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+  @media (min-width: 52rem) {
+    header { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); min-height: min(calc(100svh - 5rem), 45rem); }
+    #curves { display: block; -webkit-mask-image: linear-gradient(to right, transparent 26%, #000 50%); mask-image: linear-gradient(to right, transparent 26%, #000 50%); }
+    .intro { padding: 3rem 0 3rem calc(var(--edge) - var(--gutter)); align-self: center; }
+    .portrait { position: relative; }
+    .portrait img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    .split { gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+    .about .photo { order: 0; }
+    .about .split { grid-template-columns: 5fr 7fr; }
+    .research .split { grid-template-columns: 1fr 1fr; }
+    .direction .split { grid-template-columns: 4fr 7fr; }
+    .teaching .split { grid-template-columns: 7fr 4fr; }
+    .contact .split { grid-template-columns: 4fr 7fr; align-items: start; }
+    .result { display: grid; grid-template-columns: 8fr 3fr; gap: 2.5rem; align-items: end; }
+    .result figcaption { margin: 0 0 1.5rem; }
+  }
+  @media (min-width: 70rem) {
+    .degrees .part, .degrees .bar { display: inline; }
+  }
+
+  /* Motion: content is fully visible without JavaScript or with reduced motion */
+  @media (prefers-reduced-motion: no-preference) {
+    .js h1 b { animation: rise .9s var(--ease) both; }
+    .js h1 span:nth-child(2) b { animation-delay: .09s; }
+    .js h1 span:nth-child(3) b { animation-delay: .18s; }
+    .js .intro > :not(h1) { animation: appear .8s .5s var(--ease) both; }
+    .js .portrait { animation: wipe 1.1s .1s var(--ease) both; }
+    .js .portrait img { animation: settle 1.8s .1s var(--ease) both; }
+    .js .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .js .reveal.seen { opacity: 1; transform: none; }
+    .js .photo img { clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1.1s var(--ease), transform 1.6s var(--ease); }
+    .js .photo.seen img { clip-path: inset(0); transform: none; }
+    @keyframes rise { from { transform: translateY(115%); } }
+    @keyframes appear { from { opacity: 0; transform: translateY(1rem); } }
+    @keyframes wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+    @keyframes settle { from { transform: scale(1.15); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .button { transition: none; }
+    .button:hover { transform: none; }
+    .model .dot, #pause { display: none; }
+  }
+  @media print {
+    nav, .buttons, .textbutton, .model .dot { display: none; }
+    .js .reveal, .js .photo img { opacity: 1; transform: none; clip-path: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Page sections">
+  <a class="brand" href="#top">D. S. Agroh</a>
+  <div><a class="extra" href="#about">About</a><a href="#research">Research</a><a class="extra" href="#teaching">Teaching</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header id="top">
+  <canvas id="curves" class="needs-js" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1 aria-label="Desmond Selase Agroh"><span><b>Desmond</b></span><span><b>Selase</b></span><span><b>Agroh</b></span></h1>
+    <p class="degrees">
+      <span><span class="part">BSc in Mathematics with Economics</span><span class="bar"> | </span><span class="part">University of Cape Coast</span></span>
+      <span><span class="part">MSc in Mathematical Sciences (Data Science)</span><span class="bar"> | </span><span class="part">AIMS Cameroon</span></span>
+    </p>
+    <p class="fields"><span class="part">Mathematical Biology</span><span class="bar"> | </span><span class="part">Dynamical Systems</span><span class="bar"> | </span><span class="part">Stochastic and Data-Driven Modeling</span></p>
+    <div class="buttons">
+      <a class="button primary" href="assets/Desmond_Selase_Agroh_CV.pdf" download>Download CV</a>
+      <a class="button" href="#contact">Contact Me</a>
+    </div>
+  </div>
+  <div class="portrait"><img src="assets/portrait.webp" width="1020" height="1280" fetchpriority="high" alt="Desmond Selase Agroh in a dark suit, smiling"></div>
+</header>
+
+<main>
+  <section class="about" id="about">
+    <div class="split">
+      <div class="photo" data-reveal><img src="assets/about.webp" width="680" height="816" alt="Desmond in a blue shirt and striped tie, a jacket over one shoulder"></div>
+      <div class="reveal" data-reveal>
+        <h2>About Me</h2>
+        <p>I am an MSc student in Mathematical Sciences (Data Science) at AIMS Cameroon, with a BSc in Mathematics with Economics from the University of Cape Coast, Ghana. I use differential equations and simulation to study how infectious diseases spread and how control measures change their course. In a PhD, I want to develop stochastic and data-driven models of disease transmission that make the uncertainty in their predictions explicit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="research" id="research">
+    <div class="reveal" data-reveal>
+      <h2 class="kicker">Research Project</h2>
+      <h3 class="project">Modeling Malaria Transmission with <span class="nowrap">Human-Vector</span> Interaction and Control Measures</h3>
+      <p class="meta">Undergraduate thesis, University of Cape Coast, 2025. Supervisor: Prof. Emmanuel K. Essel.</p>
+    </div>
+    <div class="split">
+      <div class="reveal" data-reveal>
+        <p>I built a deterministic SEIR-SI model of malaria transmission between humans and mosquitoes. I derived the basic reproduction number <span class="math"><i>R</i><sub>0</sub></span> with the next-generation matrix method and analyzed the local stability of the disease-free and endemic equilibria. I then simulated insecticide-treated nets (ITNs), indoor residual spraying (IRS), treatment and vaccination, separately and together. IRS gave the largest reduction in <span class="math"><i>R</i><sub>0</sub></span> of any single measure. Combining all four worked best, although <span class="math"><i>R</i><sub>0</sub></span> stayed above 1 in the high-transmission setting I modeled.</p>
+        <div class="buttons"><a class="button primary" href="assets/Desmond_Selase_Agroh_Malaria_Thesis.pdf">Read Full Thesis (PDF)</a></div>
+      </div>
+      <figure class="reveal" data-reveal>
+        <div class="diagram">
+        <svg class="model" id="model" viewBox="0 0 640 372" role="img" aria-label="Diagram of the SEIR-SI model. Humans move from susceptible to exposed to infectious to recovered, and back to susceptible as immunity wanes. Mosquitoes move from susceptible to infectious. Infectious mosquitoes infect humans, and infectious humans infect mosquitoes.">
+          <defs>
+            <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#14294b"/></marker>
+            <marker id="tipb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2f62a3"/></marker>
+          </defs>
+          <text class="species" x="4" y="22">Humans</text>
+          <text class="species" x="4" y="364">Mosquitoes</text>
+          <g marker-end="url(#tip)">
+            <path class="flow" id="se" d="M88 136H206"/>
+            <path class="flow" id="ei" d="M264 136H382"/>
+            <path class="flow" id="ir" d="M440 136H558"/>
+            <path class="flow" id="rs" d="M588 107C588 20 58 20 58 105"/>
+            <path class="flow" id="sv" d="M558 296H178"/>
+          </g>
+          <path class="cross" id="vh" d="M147 266V146" marker-end="url(#tipb)"/>
+          <path class="cross" id="hv" d="M411 166V286" marker-end="url(#tipb)"/>
+          <text class="rate" x="323" y="124" text-anchor="middle">α<tspan font-size="15" dy="5">h</tspan></text>
+          <text class="rate" x="499" y="124" text-anchor="middle">γ</text>
+          <text class="rate" x="323" y="32" text-anchor="middle">ω</text>
+          <text class="rate" x="158" y="214">β<tspan font-size="15" dy="5">h</tspan></text>
+          <text class="rate" x="422" y="234">β<tspan font-size="15" dy="5">v</tspan></text>
+          <g>
+            <circle class="dot" r="5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#se"/></animateMotion></circle>
+            <circle class="dot" r="5"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite"><mpath href="#se"/></animateMotion></circle>
+            <circle class="dot" r="5"><animateMotion dur="2.8s" begin="-.6s" repeatCount="indefinite"><mpath href="#ei"/></animateMotion></circle>
+            <circle class="dot" r="5"><animateMotion dur="3.4s" begin="-1.8s" repeatCount="indefinite"><mpath href="#ir"/></animateMotion></circle>
+            <circle class="dot" r="5"><animateMotion dur="9s" begin="-2s" repeatCount="indefinite"><mpath href="#rs"/></animateMotion></circle>
+            <circle class="dot" r="5"><animateMotion dur="9s" begin="-6.5s" repeatCount="indefinite"><mpath href="#rs"/></animateMotion></circle>
+            <circle class="dot" r="5"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#sv"/></animateMotion></circle>
+            <circle class="dot" r="5"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite"><mpath href="#sv"/></animateMotion></circle>
+            <circle class="dot" r="4"><animateMotion dur="1.9s" repeatCount="indefinite"><mpath href="#vh"/></animateMotion></circle>
+            <circle class="dot" r="4"><animateMotion dur="1.9s" begin="-.9s" repeatCount="indefinite"><mpath href="#hv"/></animateMotion></circle>
+          </g>
+          <g font-size="28" font-style="italic" text-anchor="middle">
+            <circle class="node" cx="58" cy="136" r="29"/><text x="56" y="144">S<tspan font-size="17" dy="6">h</tspan></text>
+            <circle class="node" cx="235" cy="136" r="29"/><text x="233" y="144">E<tspan font-size="17" dy="6">h</tspan></text>
+            <circle class="node infectious" cx="411" cy="136" r="29"/><text class="on" x="411" y="144">I<tspan font-size="17" dy="6">h</tspan></text>
+            <circle class="node" cx="588" cy="136" r="29"/><text x="587" y="144">R<tspan font-size="17" dy="6">h</tspan></text>
+            <circle class="node" cx="588" cy="296" r="29"/><text x="587" y="304">S<tspan font-size="17" dy="6">v</tspan></text>
+            <circle class="node infectious" cx="147" cy="296" r="29"/><text class="on" x="147" y="304">I<tspan font-size="17" dy="6">v</tspan></text>
+          </g>
+        </svg>
+        </div>
+        <figcaption>The SEIR-SI model: susceptible (<i>S</i>), exposed (<i>E</i>), infectious (<i>I</i>) and recovered (<i>R</i>). Dashed lines show infection passing between species. Recruitment and deaths are left out here.</figcaption>
+        <button class="textbutton needs-js" id="pause" type="button">Pause animation</button>
+      </figure>
+    </div>
+    <figure class="result reveal" data-reveal>
+      <a href="assets/malaria-interventions.webp"><img src="assets/malaria-interventions.webp" width="1440" height="900" loading="lazy" alt="Line chart of infectious humans over 500 days under six scenarios: baseline, ITNs, IRS, treatment, vaccination and combined. The combined scenario is lowest at day 500, at about 450, compared with about 950 for the baseline."></a>
+      <figcaption>Simulated number of infectious humans (<i>I<sub>h</sub></i>) over 500 days under each intervention scenario. By day 500, the combined strategy has the fewest infections, less than half the baseline level.</figcaption>
+    </figure>
+  </section>
+
+  <section class="direction panel" id="direction">
+    <div class="split">
+      <div class="reveal" data-reveal>
+        <h2>Current Research Direction</h2>
+        <p>At AIMS, I am working toward stochastic and data-driven modeling. I am interested in how randomness and uncertainty affect what a model predicts, and how far those predictions can be trusted.</p>
+      </div>
+      <figure class="needs-js reveal" data-reveal>
+        <canvas id="plot" role="img" aria-label="Line chart of 20 random epidemic runs with identical settings, spread around one deterministic curve."></canvas>
+        <div class="plotfoot"><output id="spread"></output><button class="textbutton" id="again" type="button">Run it again</button></div>
+        <figcaption>An illustration, not a thesis result. Twenty random runs of a simple SIR epidemic with identical settings (blue), against the single curve its deterministic version predicts (white).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="teaching" id="teaching">
+    <div class="split">
+      <div class="pair">
+        <div class="reveal" data-reveal>
+          <h2>Teaching</h2>
+          <p><strong>Teaching Assistant</strong>, Department of Mathematics, University of Cape Coast<br>Led Advanced Calculus tutorials for over 600 students.</p>
+        </div>
+        <div class="reveal" data-reveal id="skills">
+          <h2>Skills</h2>
+          <ul class="skills"><li>Python (NumPy, Matplotlib)</li><li>SageMath</li><li>LaTeX</li><li>Machine Learning</li><li>Statistical Inference</li></ul>
+        </div>
+      </div>
+      <figure>
+        <div class="photo" data-reveal><img src="assets/awards-night.webp" width="486" height="648" alt="Desmond in a dark suit, applauding"></div>
+        <figcaption>At the awards night of the Mathematics Students’ Association of Ghana (MASAG).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="contact panel" id="contact">
+    <div class="split">
+      <h2>Contact</h2>
+      <dl>
+        <div><dt>AIMS email</dt><dd><a href="mailto:desmond.selase@aims-cameroon.org">desmond.selase@aims-cameroon.org</a><button class="textbutton needs-js" type="button" data-copy="desmond.selase@aims-cameroon.org" aria-label="Copy AIMS email">Copy</button></dd></div>
+        <div><dt>Personal email</dt><dd><a href="mailto:desmondselaseagroh@gmail.com">desmondselaseagroh@gmail.com</a><button class="textbutton needs-js" type="button" data-copy="desmondselaseagroh@gmail.com" aria-label="Copy personal email">Copy</button></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+233594179983">+233 59 417 9983</a><button class="textbutton needs-js" type="button" data-copy="+233594179983" aria-label="Copy phone number">Copy</button></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal on scroll
+  const items = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    items.forEach(i => io.observe(i));
+  } else items.forEach(i => i.classList.add('seen'));
+
+  // Copy buttons
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Copy failed'; }
+    setTimeout(() => b.textContent = 'Copy', 1800);
+  });
+
+  // Model diagram pause control
+  const model = document.getElementById('model'), pause = document.getElementById('pause');
+  pause.onclick = () => {
+    const stop = !model.animationsPaused();
+    stop ? model.pauseAnimations() : model.unpauseAnimations();
+    pause.textContent = stop ? 'Play animation' : 'Pause animation';
+  };
+
+  // Stochastic (binomial chain) SIR runs against the deterministic recursion
+  const N = 500, I0 = 3, BETA = 0.3, GAMMA = 0.1, DAYS = 120, RUNS = 20;
+  const binom = (n, p) => { let k = 0; for (let i = 0; i < n; i++) if (Math.random() < p) k++; return k; };
+  const simulate = random => {
+    let S = N - I0, I = I0; const out = [I];
+    for (let d = 0; d < DAYS; d++) {
+      const p = 1 - Math.exp(-BETA * I / N), q = 1 - Math.exp(-GAMMA);
+      const a = random ? binom(S, p) : S * p, b = random ? binom(I, q) : I * q;
+      S -= a; I += a - b; out.push(I);
+    }
+    return out;
+  };
+  const mean = simulate(false), many = () => Array.from({ length: RUNS }, () => simulate(true));
+
+  const fit = c => {
+    const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight, g = c.getContext('2d');
+    c.width = w * dpr; c.height = h * dpr; g.scale(dpr, dpr);
+    return [g, w, h];
+  };
+  const trace = (g, s, upto, x, y, colour, width) => {
+    const n = Math.floor(upto), f = upto - n;
+    g.beginPath(); g.strokeStyle = colour; g.lineWidth = width; g.lineJoin = 'round';
+    for (let d = 0; d <= n; d++) g.lineTo(x(d), y(s[d]));
+    if (n < s.length - 1) g.lineTo(x(upto), y(s[n] + f * (s[n + 1] - s[n])));
+    g.stroke();
+  };
+  // Draw from day 0 to `last` over `ms`, then stop. Returns a function that cancels it.
+  const play = (paint, last, ms, done) => {
+    if (still) { paint(last); done?.(); return () => {}; }
+    let t0, id;
+    const step = t => {
+      t0 ??= t; const d = Math.min(last, (t - t0) / ms * last);
+      paint(d); d < last ? id = requestAnimationFrame(step) : done?.();
+    };
+    id = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(id);
+  };
+
+  // Header: the same runs as decoration, peaking beside the portrait
+  const back = document.getElementById('curves'), backRuns = many(), SPAN = 62;
+  let backDay = 0;
+  const paintBack = upto => {
+    backDay = upto;
+    const [g, w, h] = fit(back), x = d => d / SPAN * w, y = v => h * .97 - v / 215 * h * .8;
+    backRuns.forEach(r => trace(g, r, upto, x, y, 'rgba(47,98,163,.26)', 1.4));
+    trace(g, mean, upto, x, y, 'rgba(255,255,255,.95)', 4);
+  };
+  play(paintBack, SPAN, 3200);
+
+  // Labelled plot
+  const canvas = document.getElementById('plot'), out = document.getElementById('spread');
+  let runs = [], shown = 0, cancel = () => {};
+  const draw = upto => {
+    shown = upto;
+    const [g, w, h] = fit(canvas), L = 40, R = 10, T = 30, B = 44, top = 250;
+    if (!w) return;
+    const x = d => L + d / DAYS * (w - L - R), y = v => h - B - v / top * (h - T - B);
+    g.font = '13px "Public Sans", sans-serif'; g.fillStyle = '#c3d3ea'; g.strokeStyle = 'rgba(195,211,234,.2)'; g.lineWidth = 1;
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (let v = 0; v <= top; v += 50) {
+      g.beginPath(); g.moveTo(L, y(v)); g.lineTo(w - R, y(v)); g.stroke(); g.fillText(v, L - 8, y(v));
+    }
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillText('Infectious people', 0, 13);
+    g.textAlign = 'center';
+    for (let d = 0; d <= DAYS; d += 30) g.fillText(d, Math.min(x(d), w - 12), h - B + 19);
+    g.fillText('Time (days)', (L + w - R) / 2, h - 5);
+    runs.forEach(r => trace(g, r, upto, x, y, 'rgba(132,178,235,.6)', 1.3));
+    trace(g, mean, upto, x, y, '#fff', 3);
+  };
+  const start = () => {
+    cancel(); runs = many(); out.textContent = 'Simulating…';
+    const peaks = runs.map(r => Math.max(...r));
+    cancel = play(draw, DAYS, 3500, () => {
+      out.textContent = `Random peaks: ${Math.min(...peaks)} to ${Math.max(...peaks)}. Deterministic peak: ${Math.round(Math.max(...mean))}.`;
+    });
+  };
+  document.getElementById('again').onclick = start;
+  let started = false;
+  const begin = () => { if (!started) { started = true; start(); } };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); begin(); } }, { threshold: 0.4 }).observe(canvas);
+  } else begin();
+  addEventListener('resize', () => { paintBack(backDay); if (started) draw(shown); });
+})();
+</script>
+</body>
+</html>
